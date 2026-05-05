@@ -1,0 +1,209 @@
+# ============================================
+# General / OS
+# ============================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# ============================================
+# IDEs / Editors
+# ============================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+.vs/
+*.swp
+*.code-workspace
+.history/
+
+# ============================================
+# .NET 10 / C#
+# ============================================
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+[Bb]uilds/
+[Pp]ackages/
+*.nupkg
+*.snupkg
+*.dll
+*.exe
+*.pdb
+*.cache
+*.vspscc
+*.vssscc
+*.pidb
+*.svclog
+*.scc
+StyleCopReport.xml
+_Chutzpah*
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+project.lock.json
+project.fragment.lock.json
+artifacts/
+.publish/
+PublishProfiles/
+*.publishsettings
+*.azurePubxml
+*.pubxml
+*.publishproj
+TestResult*.xml
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.[Cc]ache
+!?*.[Cc]ache/
+ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+node_modules/
+orleans.codegen.cs
+*.[Pp]ublish.xml
+PublishScripts/
+.ntvs_analysis.dat
+nupkg/
+*.docstates
+.dotnet/
+
+# Entity Framework
+*.edmx.diagram
+*.edmx.sql
+Migrations/*.Designer.cs.bak
+
+# User-specific app secrets
+secrets.json
+appsettings.*.local.json
+appsettings.Development.json
+!appsettings.json
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# ============================================
+# Node / npm / pnpm / yarn (React Vite & Angular)
+# ============================================
+node_modules/
+jspm_packages/
+.npm/
+.pnpm-store/
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+package-lock.json.bak
+
+# ============================================
+# Vite / React
+# ============================================
+dist/
+dist-ssr/
+*.local
+.vite/
+vite.config.*.timestamp-*
+
+# ============================================
+# Angular
+# ============================================
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+.angular/
+.angular/cache/
+connect.lock
+coverage/
+libpeerconnection.log
+testem.log
+typings/
+
+# ============================================
+# TypeScript / JavaScript
+# ============================================
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.cache/
+.temp/
+.tmp/
+
+# ============================================
+# Testing / Coverage
+# ============================================
+coverage/
+*.lcov
+.nyc_output/
+TestResults/
+[Tt]est[Rr]esult*/
+
+# ============================================
+# Environment / Secrets
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# ============================================
+# Build / Misc
+# ============================================
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.docusaurus/
+.serverless/
+.fusebox/
+storybook-static/
