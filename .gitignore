@@ -207,3 +207,8 @@ TestResults/
 .serverless/
 .fusebox/
 storybook-static/
+
+.agents/
+.agents/*
+
+skills-lock.json

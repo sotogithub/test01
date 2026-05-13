@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { Menu, Zap } from 'lucide-react'
+import { MapPin, Menu, Phone, Scissors } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -7,14 +7,13 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from '@/components/ui/sheet'
 
 const navItems = [
   { to: '/', label: 'Inicio', end: true },
-  { to: '/features', label: 'Características' },
-  { to: '/pricing', label: 'Precios' },
-  { to: '/contact', label: 'Contacto' },
+  { to: '/servicios', label: 'Servicios' },
+  { to: '/reservar', label: 'Reservar' },
+  { to: '/contacto', label: 'Contacto' },
 ]
 
 export default function LandingLayout() {
@@ -24,11 +23,14 @@ export default function LandingLayout() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-          <Link to="/" className="flex items-center gap-2 text-xl font-bold">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Zap className="h-4 w-4" />
+          <Link to="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-500 text-white">
+              <Scissors className="h-4 w-4" />
             </span>
-            Hermes
+            <span>
+              Don Pelos
+              <span className="ml-1 text-xs font-normal text-muted-foreground">Barber Shop</span>
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -51,19 +53,21 @@ export default function LandingLayout() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" asChild className="hidden sm:inline-flex">
-              <Link to="/admin">Iniciar sesión</Link>
+            <Button asChild className="bg-brand-500 hover:bg-brand-600 text-white">
+              <Link to="/reservar">Reservar cita</Link>
             </Button>
-            <Button asChild>
-              <Link to="/admin">Empezar</Link>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setOpen(true)}
+              aria-label="Abrir menú"
+            >
+              <Menu className="h-5 w-5" />
             </Button>
 
             <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
               <SheetContent side="right" className="w-72">
                 <SheetHeader>
                   <SheetTitle>Menú</SheetTitle>
@@ -97,13 +101,64 @@ export default function LandingLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t bg-muted/30">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Hermes. Todos los derechos reservados.</p>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-foreground">Privacidad</a>
-            <a href="#" className="hover:text-foreground">Términos</a>
-            <a href="#" className="hover:text-foreground">Soporte</a>
+      <footer className="border-t bg-zinc-900 text-zinc-300">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <Link to="/" className="flex items-center gap-2 text-xl font-bold text-white">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-500">
+                <Scissors className="h-4 w-4" />
+              </span>
+              Don Pelos
+            </Link>
+            <p className="mt-3 text-sm text-zinc-400">
+              Estilo clásico, atención moderna. Tu barbería de confianza desde 2010.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-white">Horario</h3>
+            <ul className="space-y-1 text-sm text-zinc-400">
+              <li>Lun – Vie: 9:00 – 20:00</li>
+              <li>Sábado: 9:00 – 18:00</li>
+              <li>Domingo: Cerrado</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-white">Contacto</h3>
+            <ul className="space-y-2 text-sm text-zinc-400">
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4" /> +52 555 123 4567
+              </li>
+              <li className="flex items-center gap-2">
+                <MapPin className="h-4 w-4" /> Av. Reforma 123, CDMX
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-white">Síguenos</h3>
+            <div className="flex gap-3">
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800 text-xs font-bold hover:bg-brand-500 hover:text-white"
+              >
+                IG
+              </a>
+              <a
+                href="#"
+                aria-label="Facebook"
+                className="grid h-9 w-9 place-items-center rounded-lg bg-zinc-800 text-xs font-bold hover:bg-brand-500 hover:text-white"
+              >
+                FB
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="border-t border-zinc-800">
+          <div className="mx-auto max-w-7xl px-6 py-4 text-center text-xs text-zinc-500">
+            © {new Date().getFullYear()} Don Pelos Barber Shop. Todos los derechos reservados.
           </div>
         </div>
       </footer>
